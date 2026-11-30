@@ -55,7 +55,7 @@ def comet_2d_plot(cvalues,
 
     if len(cvalues) != 2:
         raise ValueError(
-            f'You should provide minimum 2 characteristic value for each criterion. Check criterion with index {i}.'
+            f'comet_2d_plot requires characteristic values for exactly 2 criteria, but {len(cvalues)} were provided.'
         )
 
     for i, cv in enumerate(cvalues):

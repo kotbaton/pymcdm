@@ -2,7 +2,6 @@
 # Copyright (c) 2025-2026 Bartłomiej Kizielewicz
 
 import unittest
-from unittest import TestCase
 
 import numpy as np
 
@@ -237,6 +236,20 @@ class TestAHPWeights(unittest.TestCase):
         output = [0.3208, 0.1395, 0.0348, 0.1285, 0.2374, 0.1391]
         output_method = [round(weight, 4) for weight in weights.subjective.AHP(matrix=matrix)()]
         self.assertListEqual(output, output_method)
+
+    def test_get_cr_without_matrix(self):
+        # The model is not identified yet, so there is no matrix to calculate CR from.
+        ahp = weights.subjective.AHP(object_names=['A', 'B', 'C'])
+        with self.assertRaises(ValueError):
+            ahp.get_cr()
+
+    def test_get_cr_too_big_matrix(self):
+        # Random Index values are known only for matrices up to len(RI_M) x len(RI_M).
+        size = len(weights.subjective.AHP.RI_M) + 1
+        ahp = weights.subjective.AHP(matrix=np.ones((size, size)))
+        with self.assertRaises(ValueError):
+            ahp.get_cr()
+
 
 class TestLOPCOWWeights(unittest.TestCase):
     """ Test output method with reference:
