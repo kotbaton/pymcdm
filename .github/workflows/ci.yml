@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [master, dev]
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'  # every Monday, 06:00 UTC (catches breaking changes in dependencies)
+  workflow_dispatch:
+
+jobs:
+  tests:
+    name: Tests (Python ${{ matrix.python }}, ${{ matrix.numpy }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {python: '3.11', numpy: 'numpy<2'}
+          - {python: '3.11', numpy: 'numpy'}
+          - {python: '3.12', numpy: 'numpy'}
+          - {python: '3.13', numpy: 'numpy'}
+          - {python: '3.14', numpy: 'numpy'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install . "${{ matrix.numpy }}"
+      # Tests together with doctests (see test/test_doctests.py)
+      - run: python -m unittest -v
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: pip install -e ".[dev]"
+      - run: python -m build
+      - run: twine check dist/*
+
+  # Informational only: never fails the workflow, nothing is uploaded anywhere.
+  coverage:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: pip install -e ".[dev]"
+      - run: coverage run -m unittest
+      - run: coverage report --show-missing
+      - name: Coverage in the job summary
+        run: |
+          echo "## Coverage" >> "$GITHUB_STEP_SUMMARY"
+          coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"

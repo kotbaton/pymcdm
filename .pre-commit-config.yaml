@@ -1,0 +1,36 @@
+# Local hooks use the tools installed with `pip install -e ".[dev]"`,
+# so the versions are the same here and in CI.
+# Install the hooks once with: pre-commit install
+# To skip them for one commit (e.g. a work in progress): git commit --no-verify
+#
+# `fail_fast` stops at the first failing hook, so e.g. the tests do not run when the linter fails.
+fail_fast: true
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: ruff check --force-exclude
+        language: system
+        types: [python]
+
+      # Runs all tests (with doctests) under coverage. Silent when they pass; when they fail,
+      # the commit is blocked and pre-commit shows the output of the tests.
+      # To run it before `git push` instead of `git commit`, add `stages: [pre-push]` here and install it
+      # with `pre-commit install --hook-type pre-push`.
+      - id: tests
+        name: tests (with doctests)
+        entry: coverage run -m unittest
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      # Informational: prints the total coverage (a number, in %) collected by the hook above.
+      # For the list of files use: coverage report --skip-covered --sort=cover
+      - id: coverage-total
+        name: coverage total (%)
+        entry: 'bash -c "echo Test coverage: $(coverage report --format=total)%"'
+        language: system
+        pass_filenames: false
+        always_run: true
+        verbose: true

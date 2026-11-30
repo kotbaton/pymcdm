@@ -4,6 +4,7 @@
 
 [![github](https://img.shields.io/badge/github-repo-000.svg?logo=github&labelColor=gray&color=blue)](https://github.com/kotbaton/pymcdm)
 [![Version](https://img.shields.io/pypi/v/pymcdm)](https://pypi.org/project/pymcdm/)
+[![Tests](https://img.shields.io/github/actions/workflow/status/kotbaton/pymcdm/ci.yml?branch=master&label=tests)](https://github.com/kotbaton/pymcdm/actions/workflows/ci.yml)
 [![ReadTheDocs](https://img.shields.io/readthedocs/pymcdm)](https://pymcdm.readthedocs.io/en/latest/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![DOI](https://img.shields.io/badge/DOI-10.1016%2Fj.softx.2023.101368-000.svg?color=blue)](https://doi.org/10.1016/j.softx.2023.101368)
