@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pymcdm"
-version = "1.4.0"
+version = "1.4.1"
 authors = [
     {name = "Andrii Shekhovtsov", email = "andrii-shekhovtsov@zut.edu.pl"},
     {name = "Bartłomiej Kizielewicz", email = "bartlomiej-kizielewicz@zut.edu.pl"},

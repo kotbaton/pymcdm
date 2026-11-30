@@ -1,5 +1,38 @@
 # Release history
 
+## Version 1.4.1
+
+* New MCDM method, with tests and documentation:
+  - TODIM (TOmada de Decisão Interativa e Multicritério).
+* Add `pymcdm.__version__`, read from the installed package metadata.
+* Fix COPRAS: the utility degree was calculated with an incorrect formula. **Results of COPRAS differ from
+  the previous versions** (the example in the documentation was updated accordingly).
+* Fix `PROMETHEE_I` and `PROMETHEE_II`: when `p` and/or `q` were provided, the preference functions were stored as
+  a generator, so the second call of the same object raised `AxisError`. They are now stored as a list, and the object
+  can be reused.
+* Fix `LoPM.rank()`: the ranking direction was ignored because of a misnamed attribute (`reverse_ranking` instead
+  of `_reverse_ranking`). The lowest merit parameter is now correctly ranked first. **Rankings of LoPM differ from
+  the previous versions.**
+* Fix visualizations:
+  - `correlation_heatmap`: `adapt_text_colors` works with NumPy 2 (boolean index).
+  - `correlation_heatmap`: the colorbar is created on the figure of the given axes, so no `UserWarning`
+    and no stray pyplot figure for explicit `Figure` instances.
+  - `ranking_bar`: `invert_y` argument now works.
+  - `ranking_bar`: raise `ValueError` if `spacing` is too large for the number of rankings (bar width <= 0),
+    instead of `ZeroDivisionError` or negative-width bars.
+  - `ranking_flows`: with `better_grid=True` grid lines are drawn on the given axes.
+  - `polar_plot` and `polar_weights`: fix `TypeError` when `ax` is not given (newer Matplotlib does not accept
+    keyword arguments in `plt.gca()`).
+* Fix error messages in validators (typos: `sameas`, `only contains`, missing space), and show indices of
+  dominant/dominated alternatives in warnings as plain numbers (`[0]` instead of `[np.int64(0)]`).
+* Fix examples in docstrings (they were outdated, e.g. for NumPy 2 and the current COMET API) and run them
+  together with all tests: `python -m unittest` now also checks all doctests of the package.
+* Fix `wsc` correlation: wrong operator precedence in the denominator (`/ 2 * (1 - min)` instead of
+  `/ (2 * (1 - min))`). **Values of `wsc` differ from the previous versions.**
+* `sum_normalization` allows zero values for profit criteria (zeros are still not allowed for cost criteria).
+* Improve and restructure test cases for methods; add tests for TODIM, COPRAS, PROMETHEE and LoPM ranking.
+* Fix equations in the documentation; update TODIM references in README; update CONTRIBUTING.md; add logo.
+
 ## Version 1.4.0
 
 * New MCDM methods, with test and documentation:
