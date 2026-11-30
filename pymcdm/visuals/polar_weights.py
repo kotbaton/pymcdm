@@ -51,7 +51,8 @@ def polar_weights(weights,
     weights = np.array(weights).T
 
     if ax is None:
-        ax = plt.subplot(projection='polar')
+        fig = plt.gcf()
+        ax = fig.gca() if fig.axes and fig.gca().name == 'polar' else fig.add_subplot(projection='polar')
 
     if xticklabels is None:
         xticklabels = [f'$M_{{{i + 1}}}$' for i in range(weights.shape[1])]

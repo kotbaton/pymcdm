@@ -258,6 +258,10 @@ class COMET(MCDA_method):
             >>> types = np.ones(3)
             >>> weights = np.ones(3)/3
             >>> cvalues = COMET.make_cvalues(matrix)
+            >>> print(cvalues)
+            [[ 96. 118. 140.]
+             [110. 145. 180.]
+             [ 30. 115. 200.]]
             >>> body = COMET(cvalues,
             ...              MethodExpert(TOPSIS(), weights, types))
             >>> preferences = body(matrix)

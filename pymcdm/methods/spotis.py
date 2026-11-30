@@ -117,6 +117,10 @@ class SPOTIS(MCDA_method):
             >>> types = np.ones(3)
             >>> weights = np.ones(3)/3
             >>> bounds = SPOTIS.make_bounds(matrix)
+            >>> print(bounds)
+            [[ 96 140]
+             [110 180]
+             [ 30 200]]
             >>> body = SPOTIS(bounds)
             >>> preferences = body(matrix, weights, types)
             >>> np.round(preferences, 4)

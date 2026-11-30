@@ -1,5 +1,76 @@
 # Release history
 
+## Unreleased
+
+* New MCDM methods, with tests and documentation:
+  - R-TOPSIS (`RTOPSIS`, Robust TOPSIS) with the `make_bounds`, `expand_bounds` and `boxplot_bounds` helpers for the
+    criteria domains (the last one is the domain of BP-TOPSIS) and the `clip` option. The documentation shows how
+    NR-TOPSIS, the absolute mode of García-Cascales and Lamata, the domain of IE-TOPSIS and TOPSIS-RAD are obtained
+    with these parameters.
+  - R-VIKOR (`RVIKOR`), a rank-reversal-free VIKOR on the criteria domains.
+  - Hellwig's method (`HELLWIG`, Euclidean or Mahalanobis distance, any normalization of the Euclidean variant) and
+    its extension MIDIA (`MIDIA`, distances to the ideal and anti-ideal points).
+  - MULTIMOORA.
+  - PIV (Proximity Indexed Value).
+  - CRADIS. An alternative equal to the ideal solution (e.g. a dominant alternative with equal weights) gets K+ = 1
+    instead of 0 / 0; the documentation explains that K+ = 0 for the other alternatives in this case.
+  - GRA (Grey Relational Analysis), with criteria with a desired value (`targets`).
+  - DARP (distances to common or individual aspiration reference points).
+  - RPM, the reference point method of Wierzbicki, with statistical (objective) reservation and aspiration levels,
+    importance factors and the overall achievement, Lorenz quantile and OWA aggregations.
+* New module `pymcdm.methods.sorting` with sorting methods, which assign alternatives to predefined ordered
+  categories (numbered from 1, the worst) instead of ranking them, with tests and documentation:
+  - ELECTRE TRI (`ELECTRE_TRI`): pessimistic and optimistic procedures, thresholds per profile and veto.
+  - TOPSIS-Sort-B and TOPSIS-Sort-C (`TOPSIS_SORT`), based on R-TOPSIS.
+  - FlowSort (`FLOWSORT`): limiting or central profiles and the positive, negative or net flow assignment rules.
+* New subjective weighting methods in `pymcdm.weights.subjective`, with tests and documentation:
+  - based on ordered criteria: SWARA (Step-wise Weight Assessment Ratio Analysis), PIPRECIA (PIvot Pairwise RElative
+    Criteria Importance Assessment; the `comparison` argument selects comparisons with the previous criterion or with
+    the first one, i.e. Simplified PIPRECIA, PIPRECIA-S) and FUCOM (FUll COnsistency Method);
+  - based on optimization: BWM (Best-Worst Method, with the nonlinear and the linear `model`, and
+    `get_weight_intervals()` and `get_interval_preference_degrees()` for multiple optimal solutions), BCM
+    (Base-Criterion Method) and COBRAC (COmparisons Between RAnked Criteria). BWM, BCM, FUCOM and COBRAC are solved
+    to their global optimum with linear feasibility problems (bisection) instead of nonlinear solvers;
+  - based on grouped ranks (cards): SIMOS (Simos procedure) and SRF (revised Simos procedure);
+  - rank-based: ROC, RS, RR and RE (rank order centroid, rank sum, rank reciprocal and rank exponent);
+  - other: LBWA (Level Based Weight Assessment) and VIMM (Vital-Immaterial-Mediocre Method);
+  - using also the decision matrix: ITARA (Indifference Threshold-based Attribute RAtio Analysis) and OWCM (Opinion
+    Weight Criteria Method).
+
+  The judgments are validated (e.g. every criterion has to be given exactly once), and changing a judgment clears
+  the cached weights. New base classes: `SubjectiveWeightsBase`, `OrderedCriteriaWeightsBase`, `GroupedRanksBase`,
+  `OptimizationWeightsBase` and `DecisionMatrixWeightsBase`.
+* Add `psi_weights` (Preference Selection Index) to `pymcdm.weights`, with tests and documentation; the PSI index is
+  `WSM(linear_normalization)` with these weights. `psi_weights` and `OWCM` raise a `ValueError` instead of returning
+  negative weights when a preference variation value exceeds 1.
+* New visualizations in `pymcdm.visuals`, with tests:
+  - `midia_plane`: alternatives in the plane of the MIDIA closeness to the ideal point and distance from the
+    anti-ideal point, with lines of equal preference, on a coloured background or as labelled lines only;
+  - `flowsort_flows`: flows of an alternative against the flows of the FlowSort profiles;
+  - `sorting_assignments`: categories, and optionally intervals of categories, assigned by a sorting method;
+  - `weights_intervals`: intervals of weights, e.g. all optimal weights of BWM, with an optional vector of weights;
+  - `simos_cards`: cards of the Simos procedure;
+  - `pairwise_matrix`: heatmap of a pairwise comparison matrix, e.g. of AHP.
+* Changes of the existing code:
+  - `PROMETHEE_I` and `PROMETHEE_II` accept a different preference function for each criterion (a list of names),
+    the Gaussian preference function (`'gaussian'`, parameter `s`) and `None` thresholds for criteria that do not
+    need them, as in Brans et al. (1986). Missing thresholds, and a number of thresholds different from the number
+    of criteria, raise a clear `ValueError`.
+  - `AHP` has the `prioritization` argument: weights from the principal eigenvector (default) or from the geometric
+    mean of rows (LLSM).
+  - `matrix_validator` and `validate_decision_problem` have the `check_dominance` argument. It is disabled for sorting
+    methods, which compare alternatives with profiles instead of each other.
+* Fixes:
+  - `AHP.get_cr()` raises `ValueError` for a missing matrix and for a matrix larger than the RI table (previously
+    `AttributeError` or `IndexError`, because the exceptions were created but not raised).
+  - `AHP` and `RANCOM` work when the pairwise comparison matrix is given as a list.
+  - `comet_2d_plot` raises `ValueError` with a correct message for a wrong number of criteria (previously
+    `UnboundLocalError`).
+* Examples and documentation: user guide sections and API entries for all new methods, with references and DOIs in
+  `README.md` (duplicate references were removed). The subjective weights example covers all subjective weighting
+  methods (with the numerical examples of their papers, a comparison of the methods and the new plots), and a new
+  example presents the sorting methods (ELECTRE TRI, TOPSIS-Sort and FlowSort) with their plots.
+
 ## Version 1.4.1
 
 * New MCDM method, with tests and documentation:
@@ -24,7 +95,7 @@
   - `polar_plot` and `polar_weights`: fix `TypeError` when `ax` is not given (newer Matplotlib does not accept
     keyword arguments in `plt.gca()`).
 * Fix error messages in validators (typos: `sameas`, `only contains`, missing space), and show indices of
-  dominant/dominated alternatives in warnings as plain numbers (`[0]` instead of `[np.int64(0)]`).
+  dominant/dominated alternatives in warnings as a list (`[0, 2]` instead of `[0 2]`).
 * Fix examples in docstrings (they were outdated, e.g. for NumPy 2 and the current COMET API) and run them
   together with all tests: `python -m unittest` now also checks all doctests of the package.
 * Fix `wsc` correlation: wrong operator precedence in the denominator (`/ 2 * (1 - min)` instead of

@@ -56,6 +56,7 @@ def comet_tfns(comet,
             >>> import matplotlib.pyplot as plt
             >>> from pymcdm.methods import COMET, TOPSIS
             >>> from pymcdm.methods.comet_tools import MethodExpert
+            >>> from pymcdm.visuals import comet_tfns
             >>> cvalues = [[100, 150, 180], [400, 900, 3000],]
             >>> comet = COMET(cvalues, MethodExpert(TOPSIS(), np.ones(2) / 2, np.array([1, -1])))
             >>> fig, axes = plt.subplots(2, 1, figsize=(5, 4), dpi=200)

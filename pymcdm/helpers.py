@@ -355,31 +355,30 @@ def param_sensitivity(Method,
     >>> import numpy as np
     >>> import matplotlib.pyplot as plt
     >>> import pymcdm as pm
-    >>> matrix = np.array([[5, 66, 3],
-    ...                    [6, 72, 4],
-    ...                    [8, 106, 8],
-    ...                    [9, 112, 5]])
-    >>> weights = np.array([0.4, 0.3, 0.3])
-    >>> types = np.array([1, -1, 1])
-    >>> bounds = np.array([[0, 10], [60, 120], [0, 10]])
-    >>> esp = np.array([4, 103, 4])
+    >>> matrix = np.array([[ 96, 145, 200],
+    ...                    [100, 145, 200],
+    ...                    [120, 170,  80],
+    ...                    [140, 180, 140],
+    ...                    [100, 110,  30]], dtype=float)
+    >>> weights = np.ones(3) / 3
+    >>> types = np.ones(3)
+    >>> bounds = pm.methods.SPOTIS.make_bounds(matrix)
+    >>> esp = np.array([100, 145, 200], dtype=float)
     >>> values, prefs, ranks = param_sensitivity(
     ...     Method=pm.methods.BalancedSPOTIS,
     ...     matrix=matrix,
     ...     weights=weights,
     ...     types=types,
     ...     param_name='alpha',
-    ...     param_values=np.linspace(0, 1, 5),
+    ...     param_values=np.linspace(0, 1, 3),
     ...     bounds=bounds,
     ...     esp=esp)
     >>> print(values)
-    [0.   0.25 0.5  0.75 1.  ]
+    [0.  0.5 1. ]
     >>> print(np.array(ranks))
-    [[3. 2. 1. 4.]
-     [3. 2. 1. 4.]
-     [3. 1. 2. 4.]
-     [2. 1. 3. 4.]
-     [2. 1. 4. 3.]]
+    [[4. 3. 2. 1. 5.]
+     [2. 1. 4. 3. 5.]
+     [2. 1. 4. 5. 3.]]
     >>> ax = pm.visuals.ranking_flows(np.array(ranks), labels=values)
     >>> plt.show()
     """
