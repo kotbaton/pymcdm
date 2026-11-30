@@ -104,14 +104,14 @@ class PROMETHEE_I(MCDA_method):
         if p is None and q is None:
             pfs = repeat(partial(pf, p=None, q=None))
         elif p is None and q is not None:
-            pfs = (partial(_preference_function_wrapper(pf), p=None, q=q_)
-                   for q_ in q)
+            pfs = [partial(_preference_function_wrapper(pf), p=None, q=q_)
+                   for q_ in q]
         elif p is not None and q is None:
-            pfs = (partial(_preference_function_wrapper(pf), p=p_, q=None)
-                   for p_ in p)
+            pfs = [partial(_preference_function_wrapper(pf), p=p_, q=None)
+                   for p_ in p]
         else:
-            pfs = (partial(_preference_function_wrapper(pf), p=p_, q=q_)
-                   for p_, q_ in zip(p, q))
+            pfs = [partial(_preference_function_wrapper(pf), p=p_, q=q_)
+                   for p_, q_ in zip(p, q)]
 
         self.pfs = pfs
 
