@@ -33,12 +33,14 @@ class AHP(PairwiseWeightsBase):
     >>> from pymcdm.weights.subjective import AHP
     >>> ahp = AHP(ranking=[1, 2, 4, 3]) # Identify weights for four criteria based on ranking
     >>> weights = ahp()
-    [0.48144852 0.21998235 0.13073309 0.16783605]
-    >>> ahp = AHP(object_names=['Price', 'Mileage', 'HP', 'Year']) # Identify weights based on manual comparisons
-    >>> weights = ahp()
     >>> print(weights)
+    [0.48144852 0.21998235 0.13073309 0.16783605]
+    >>> # Identify weights based on manual comparisons (the method asks questions in the terminal)
+    >>> ahp = AHP(object_names=['Price', 'Mileage', 'HP', 'Year'])
+    >>> weights = ahp()  # doctest: +SKIP
+    >>> print(weights)  # doctest: +SKIP
     [0.52407767 0.26268171 0.03742414 0.17581648]
-    >>> print(ahp.get_cr())  # To calculate CR use get_cr() method
+    >>> print(ahp.get_cr())  # To calculate CR use get_cr() method  # doctest: +SKIP
     0.5021601824872032
 
     References

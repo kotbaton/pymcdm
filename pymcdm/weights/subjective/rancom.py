@@ -31,9 +31,12 @@ class RANCOM(PairwiseWeightsBase):
     >>> from pymcdm.weights.subjective import RANCOM
     >>> rancom = RANCOM(ranking=[1, 2, 4, 3]) # Identify weights for four criteria based on ranking
     >>> weights = rancom()
+    >>> print(weights)
     [0.4375 0.3125 0.0625 0.1875]
-    >>> rancom = RANCOM(object_names=['Price', 'Mileage', 'HP', 'Year']) # Identify weights based on manual comparisons
-    >>> weights = rancom()
+    >>> # Identify weights based on manual comparisons (the method asks questions in the terminal)
+    >>> rancom = RANCOM(object_names=['Price', 'Mileage', 'HP', 'Year'])
+    >>> weights = rancom()  # doctest: +SKIP
+    >>> print(weights)  # doctest: +SKIP
     [0.4375 0.3125 0.0625 0.1875]
 
     References

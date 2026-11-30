@@ -75,7 +75,7 @@ class RIM(MCDA_method):
     ...      [1, 3],
     ...      [1, 5]
     ...  ])
-    >>>  ref_s = [
+    >>> ref_s = [
     ...      [30, 35],
     ...      [10, 15],
     ...      [0, 0],
@@ -83,13 +83,13 @@ class RIM(MCDA_method):
     ...      [3, 3],
     ...      [4, 5]
     ...  ]
-    >>>  pr = RIM(range_t, ref_s)
-    >>>  pref = pr(matrix, weights, types)
-    >>>  rank = pr.rank(pref)
-    >>>  print(pref)
-    ...  [0.5866 0.7558 0.3716 0.4666 0.7401]
-    >>>  print(rank)
-    ...  [3. 1. 5. 4. 2.]
+    >>> pr = RIM(range_t, ref_s)
+    >>> pref = pr(matrix, weights, types)
+    >>> rank = pr.rank(pref)
+    >>> print(pref.round(4))
+    [0.5866 0.7558 0.3716 0.4666 0.7401]
+    >>> print(rank)
+    [3. 1. 5. 4. 2.]
     """
     _tables = [
         TableDesc(caption='Reference ideal',

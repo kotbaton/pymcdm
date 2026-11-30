@@ -1,3 +1,10 @@
+from importlib.metadata import version, PackageNotFoundError
+
+try:
+    __version__ = version("pymcdm")
+except PackageNotFoundError:  # running from sources without installation
+    __version__ = "unknown"
+
 from . import io
 from . import methods
 from . import correlations

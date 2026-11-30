@@ -54,14 +54,15 @@ def comet_tfns(comet,
         --------
             >>> import numpy as np
             >>> import matplotlib.pyplot as plt
-            >>> from pymcdm.methods import COMET
+            >>> from pymcdm.methods import COMET, TOPSIS
+            >>> from pymcdm.methods.comet_tools import MethodExpert
             >>> cvalues = [[100, 150, 180], [400, 900, 3000],]
-            >>> comet = COMET(cvalues, rate_function=COMET.topsis_rate_function(np.ones(2) / 2, [1, -1]))
+            >>> comet = COMET(cvalues, MethodExpert(TOPSIS(), np.ones(2) / 2, np.array([1, -1])))
             >>> fig, axes = plt.subplots(2, 1, figsize=(5, 4), dpi=200)
             >>> for i in range(2):
-            ...     comet_tfns(comet,
-            ...                criterion_index=i,
-            ...                ax=axes[i])
+            ...     _ = comet_tfns(comet,
+            ...                      criterion_index=i,
+            ...                      ax=axes[i])
             ...
             >>> plt.tight_layout()
             >>> plt.show()

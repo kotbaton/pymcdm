@@ -124,7 +124,7 @@ def matrix_ref_point_validator(matrix: np.ndarray, ref_point: np.ndarray) -> Non
 
     if ref_point.shape[0] != matrix.shape[1]:
         raise ValueError(
-            f'Len of the ref_point {ref_point.shape[0]} should be the same'
+            f'Len of the ref_point {ref_point.shape[0]} should be the same '
             f'as number of the criteria {matrix.shape[1]}.')
 
 
@@ -225,10 +225,11 @@ def ref_ideal_bounds_validator(ref_ideal: np.ndarray, bounds: np.ndarray):
     >>> ref_ideal_bounds_validator(ref_ideal, bounds) # No output, as validation passes.
 
     >>> invalid_ref_ideal = np.array([[0, 1], [1, 0], [0.5, 0.6]])
-    >>> ref_ideal_bounds_validator(invalid_ref_ideal, bounds)
+    >>> ref_ideal_bounds_validator(invalid_ref_ideal, bounds)  # doctest: +NORMALIZE_WHITESPACE
     Traceback (most recent call last):
         ...
-    ValueError: ref_ideal values should be in range of min and max values (bounds) for each criterion...
+    ValueError: ref_ideal values should be in range of min and max values (bounds) for each criterion.
+    ref_ideal values should be ordered in [min, max] order.
     """
     if ref_ideal.shape[1] != 2:
         raise ValueError('Shape of the ref_ideal should be (M, 2),'
@@ -242,7 +243,7 @@ def ref_ideal_bounds_validator(ref_ideal: np.ndarray, bounds: np.ndarray):
     min_, max_ = bounds[:, 0], bounds[:, 1]
     ref_min, ref_max = ref_ideal[:, 0], ref_ideal[:, 1]
     if (not np.all(np.logical_and(min_ <= ref_min, ref_max <= max_))) or np.any(ref_min > ref_max):
-        raise ValueError('ref_ideal values should be in range of min and max values (bounds) for each criterion.'
+        raise ValueError('ref_ideal values should be in range of min and max values (bounds) for each criterion. '
                          'ref_ideal values should be ordered in [min, max] order.')
 
 
@@ -279,7 +280,7 @@ def matrix_bounds_validator(matrix: np.ndarray, bounds: np.ndarray):
     >>> matrix_bounds_validator(matrix, bounds) # No output, as validation passes.
 
     >>> invalid_matrix = np.array([[0.5, 1.2], [0.2, 0.6]])
-    >>> matrix_bounds_validator(invalid_matrix, bounds)
+    >>> matrix_bounds_validator(invalid_matrix, bounds)  # doctest: +NORMALIZE_WHITESPACE
     Traceback (most recent call last):
         ...
     ValueError: Every alternative values should be in range of min and max values (bounds) for each criterion.
@@ -327,14 +328,14 @@ def cvalues_validator(cvalues: list | tuple | np.ndarray):
     >>> cvalues_validator(cvalues) # No output, as validation passes.
 
     >>> invalid_cvalues = [[0, 1], [10, 10, 30]]
-    >>> cvalues_validator(invalid_cvalues)
+    >>> cvalues_validator(invalid_cvalues)  # doctest: +NORMALIZE_WHITESPACE
     Traceback (most recent call last):
         ...
     ValueError: Characteristic values must be sorted in ascending order and does not contain repeated elements.
     Check criterion with index 1.
 
     >>> non_iterable_cvalues = [0, [10, 20]]
-    >>> cvalues_validator(non_iterable_cvalues)
+    >>> cvalues_validator(non_iterable_cvalues)  # doctest: +NORMALIZE_WHITESPACE
     Traceback (most recent call last):
         ...
     ValueError: Characteristic values should be represented with nested lists or other iterables.
@@ -500,13 +501,22 @@ def matrix_validator(matrix: np.ndarray, types: np.ndarray | list | tuple):
 
     >>> dominant_matrix = np.array([[5, 10], [1, 2], [3, 4]])
     >>> types = [1, 1]
-    >>> matrix_validator(dominant_matrix, types)
-    UserWarning: Alternatives with indices [np.int64(0)] are dominated. Consider removing them,
+    >>> import warnings
+    >>> with warnings.catch_warnings():  # doctest: +NORMALIZE_WHITESPACE
+    ...     warnings.simplefilter('error')  # show the warning as an exception
+    ...     matrix_validator(dominant_matrix, types)
+    Traceback (most recent call last):
+        ...
+    UserWarning: Alternatives with indices [0] are dominant. Consider removing them,
     as such alternatives can cause numerical errors in some methods.
 
-    >>> dominated_matrix = np.array([[1, 2], [5, 10], [3, 4]])
-    >>> matrix_validator(dominated_matrix, types)
-    UserWarning: Alternatives with indices [np.int64(0)] are dominant. Consider removing them,
+    >>> dominated_matrix = np.array([[1, 2], [5, 3], [3, 4]])
+    >>> with warnings.catch_warnings():  # doctest: +NORMALIZE_WHITESPACE
+    ...     warnings.simplefilter('error')
+    ...     matrix_validator(dominated_matrix, types)
+    Traceback (most recent call last):
+        ...
+    UserWarning: Alternatives with indices [0] are dominated. Consider removing them,
     as such alternatives can cause numerical errors in some methods.
     """
     array_dimension_validator(matrix, 2, 'Matrix')
@@ -523,12 +533,12 @@ def matrix_validator(matrix: np.ndarray, types: np.ndarray | list | tuple):
 
     dominant_alts, = np.where([np.all(dominant == alt) for alt in matrix])
     if dominant_alts.size > 0:
-        warn(f'Alternatives with indices {dominant_alts} are dominant. Consider removing them, '
+        warn(f'Alternatives with indices {dominant_alts.tolist()} are dominant. Consider removing them, '
              'as such alternatives can cause numerical errors in some methods.', UserWarning)
 
     dominated_alts, = np.where([np.all(dominated == alt) for alt in matrix])
     if dominated_alts.size > 0:
-        warn(f'Alternatives with indices {dominated_alts} are dominated. Consider removing them, '
+        warn(f'Alternatives with indices {dominated_alts.tolist()} are dominated. Consider removing them, '
              'as such alternatives can cause numerical errors in some methods.', UserWarning)
 
 
@@ -572,7 +582,12 @@ def weights_validator(matrix: np.ndarray, weights: np.ndarray):
     >>> weights_validator(matrix, weights) # No output, as validation passes.
 
     >>> invalid_weights = np.array([0.2, 0.3, 0.4])
-    >>> weights_validator(matrix, invalid_weights)
+    >>> import warnings
+    >>> with warnings.catch_warnings():
+    ...     warnings.simplefilter('error')  # show the warning as an exception
+    ...     weights_validator(matrix, invalid_weights)
+    Traceback (most recent call last):
+        ...
     UserWarning: Weights should be positive and its sum should be equal one. Now, sum of the weights is 0.9.
     """
     array_dimension_validator(weights, 1, 'Weights')
@@ -635,7 +650,7 @@ def types_validator(matrix: np.ndarray, types: np.ndarray):
         raise ValueError('Number of criteria should be same as number of criteria types.')
 
     if np.sum(np.abs(types)) != types.shape[0]:
-        raise ValueError('Types array should only contains values -1 '
+        raise ValueError('Types array should only contain values -1 '
                          'or 1.')
 
 
@@ -681,11 +696,15 @@ def validate_decision_problem(matrix: np.ndarray, weights: np.ndarray, types: np
     >>> matrix = np.array([[1, 2], [3, 4]])
     >>> weights = np.array([0.5, 0.5])
     >>> types = np.array([1, -1])  # Maximize first criterion, minimize second criterion
-    >>> validate_decision_problem(matrix, weights, types)
-    # No output, as validation passes.
+    >>> validate_decision_problem(matrix, weights, types)  # No output, as validation passes.
 
     >>> invalid_weights = np.array([0.5, 0.4])
-    >>> validate_decision_problem(matrix, invalid_weights, types)
+    >>> import warnings
+    >>> with warnings.catch_warnings():
+    ...     warnings.simplefilter('error')  # show the warning as an exception
+    ...     validate_decision_problem(matrix, invalid_weights, types)
+    Traceback (most recent call last):
+        ...
     UserWarning: Weights should be positive and its sum should be equal one. Now, sum of the weights is 0.9.
     """
     matrix_validator(matrix, types)

@@ -26,7 +26,7 @@ You can download and install `pymcdm` library using pip:
 pip install pymcdm
 ```
 
-You can run all tests with following command from the root of the project:
+You can run all tests (including the examples from docstrings, i.e. doctests) with following command from the root of the project:
 
 ```Bash
 python -m unittest -v
