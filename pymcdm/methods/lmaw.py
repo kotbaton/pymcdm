@@ -1,7 +1,6 @@
 # Copyright (c) 2020-2026 Andrii Shekhovtsov
 
 import numpy as np
-from warnings import warn
 
 from .mcda_method import MCDA_method
 from ..io import TableDesc

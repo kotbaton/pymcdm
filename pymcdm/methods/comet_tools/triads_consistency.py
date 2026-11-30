@@ -5,7 +5,6 @@ from math import factorial
 
 from ..comet import COMET
 
-import numpy as np
 
 T_con_rules = (
     (1.0, 1.0, 1.0),

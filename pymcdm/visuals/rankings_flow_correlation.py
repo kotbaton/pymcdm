@@ -1,6 +1,5 @@
 # Copyright (c) 2023-2026 Andrii Shekhovtsov
 
-import numpy as np
 import matplotlib.pyplot as plt
 from mpl_toolkits.axes_grid1 import make_axes_locatable
 from .ranking_flows import ranking_flows

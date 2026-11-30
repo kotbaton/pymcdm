@@ -70,7 +70,7 @@ def polar_plot(rankings,
     rankings = np.array(rankings)
 
     if ax is not None and not isinstance(ax.axes, polar.PolarAxes):
-        raise TypeError(f'Wrong type of axes. Pass projection="polar" when creating the axes.')
+        raise TypeError('Wrong type of axes. Pass projection="polar" when creating the axes.')
 
     if ax is None:
         ax = plt.subplot(projection='polar')

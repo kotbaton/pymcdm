@@ -1,5 +1,5 @@
 # Copyright (c) 2024-2026 Andrii Shekhovtsov
-from typing import List, Callable
+from typing import List
 from json import dumps
 
 import numpy as np

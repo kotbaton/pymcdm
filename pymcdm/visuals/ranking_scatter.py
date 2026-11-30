@@ -1,7 +1,6 @@
 # Copyright (c) 2022-2026 Bartłomiej Kizielewicz
 # Copyright (c) 2022-2026 Andrii Shekhovtsov
 
-import numpy as np
 import matplotlib.pyplot as plt
 
 def ranking_scatter(r1, r2, draw_labels=True, text_offset=0.05, scatter_kwargs=dict(), plot_kwargs=dict(), text_kwargs=dict(), ax=None):

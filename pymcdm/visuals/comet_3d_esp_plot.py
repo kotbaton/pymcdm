@@ -1,7 +1,6 @@
 # Copyright (c) 2025-2026 Andrii Shekhovtsov
 # Copyright (c) 2025-2026 Bartłomiej Kizielewicz
 
-import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.patheffects as pe
 
@@ -84,7 +83,7 @@ def comet_3d_esp_plot(comet,
     if cvalues is None:
         if alternatives is None:
             raise ValueError(
-                f'You should provide alternatives to generate Characteristic Objects values.'
+                'You should provide alternatives to generate Characteristic Objects values.'
             )
         cvalues = comet.make_cvalues(alternatives)
 

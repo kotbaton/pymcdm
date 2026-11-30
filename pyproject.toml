@@ -37,6 +37,13 @@ docs = [
     "recommonmark",
     "pandoc"
 ]
+dev = [
+    "ruff>=0.17",
+    "pre-commit",
+    "coverage",
+    "build",
+    "twine"
+]
 
 [tool.setuptools.packages.find]
 include = ["pymcdm*"]
@@ -46,3 +53,19 @@ Homepage = "https://github.com/kotbaton/pymcdm"
 Issues = "https://github.com/kotbaton/pymcdm/issues"
 Documentation = "https://pymcdm.readthedocs.io/"
 Changelog = "https://github.com/kotbaton/pymcdm/blob/master/CHANGELOG.md"
+
+[tool.ruff]
+# Not the library code: notebooks, Sphinx config, branding scripts and examples.
+extend-exclude = ["*.ipynb", "docs", "branding", "examples"]
+
+[tool.ruff.lint]
+# F: pyflakes (undefined names, unused imports/variables, ...),
+# PLW0133: exception created but not raised (missing `raise`).
+select = ["F", "PLW0133"]
+
+[tool.ruff.lint.per-file-ignores]
+# Package __init__ files re-export names on purpose.
+"__init__.py" = ["F401", "F403", "F405"]
+
+[tool.coverage.run]
+source = ["pymcdm"]

@@ -1,6 +1,5 @@
 # Copyright (c) 2023-2026 Andrii Shekhovtsov
 
-import numpy as np
 from .. import normalizations
 from .. import helpers
 from .mcda_method import MCDA_method

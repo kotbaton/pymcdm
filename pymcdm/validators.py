@@ -791,7 +791,7 @@ def validate_pairwise_matrix(matrix, valid_values, answer_mapper):
         raise ValueError(f'Valid values in the matrix are: {valid_values}')
 
     if len(matrix.shape) != 2 or matrix.shape[0] != matrix.shape[1]:
-        raise ValueError(f'Matrix should be two-dimensional array with (n, n) shape.')
+        raise ValueError('Matrix should be two-dimensional array with (n, n) shape.')
 
     for i, j in combinations(range(matrix.shape[0]), 2):
         if abs(matrix[j, i] - answer_mapper(matrix[i, j])) > 0.01:

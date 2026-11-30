@@ -4,7 +4,7 @@ import numpy as np
 
 from ..comet import COMET
 from ..mcda_method import MCDA_method
-from ...io import TableDesc,  Table, MCDA_results
+from ...io import TableDesc,  MCDA_results
 
 
 class Submodel:

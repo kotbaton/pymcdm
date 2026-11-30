@@ -177,7 +177,7 @@ class ManualExpert:
     def _query_user(self, coi, coj):
         print(f'\nInput "{coi}" if {coi} is better.',
               f'Input "{coj}" if {coj} is better',
-              f'Leave empty for the tie.', sep='\n')
+              'Leave empty for the tie.', sep='\n')
         ans = None
         options = {coi: 1, coj: 0, '': 0.5}
         while ans not in options:

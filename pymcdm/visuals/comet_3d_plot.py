@@ -1,7 +1,6 @@
 # Copyright (c) 2022-2026 Bartłomiej Kizielewicz
 # Copyright (c) 2022-2026 Andrii Shekhovtsov
 
-import numpy as np
 import matplotlib.pyplot as plt
 
 def comet_3d_plot(cvalues,
@@ -58,7 +57,7 @@ def comet_3d_plot(cvalues,
 
     if len(cvalues) != 3:
         raise ValueError(
-            f'You should provide at least 3 criteria.'
+            'You should provide at least 3 criteria.'
         )
 
     for i, cv in enumerate(cvalues):
