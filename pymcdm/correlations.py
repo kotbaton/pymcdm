@@ -2,7 +2,6 @@
 # Copyright (c) 2021-2026 Bartłomiej Kizielewicz
 
 from functools import wraps
-from itertools import permutations
 import numpy as np
 from warnings import warn
 
@@ -189,6 +188,23 @@ def ws(x, y):
     return rank_similarity_coef(x, y)
 
 
+def _directions(ranks, j):
+    if ranks.dtype.kind in 'iu':
+        # Compare before subtracting to avoid wrapping fixed-width integers.
+        return (ranks[:j] > ranks[j]).astype(int) - (ranks[:j] < ranks[j])
+    return np.sign(ranks[:j] - ranks[j])
+
+
+def _pair_counts(x, y):
+    """Return the concordance score and number of pairs untied in both rankings."""
+    score = comparable = 0
+    for j in range(1, len(x)):
+        signs = _directions(x, j) * _directions(y, j)
+        score += np.sum(signs, dtype=float)
+        comparable += np.count_nonzero(signs)
+    return score, comparable
+
+
 @_correlation_decorator
 def kendall_tau(x, y):
     """ Calculate Kendall Tau correlation between two rankings vectors [#kendall_tau1]_.
@@ -212,11 +228,8 @@ def kendall_tau(x, y):
                Available at: https://en.wikipedia.org/wiki/Kendall_rank_correlation_coefficient
     """
     n = len(x)
-    res = 0
-    for j in range(n):
-        for i in range(j):
-            res += np.sign(x[i] - x[j]) * np.sign(y[i] - y[j])
-    return 2/(n*(n-1)) * res
+    score, _ = _pair_counts(x, y)
+    return 2/(n*(n-1)) * score
 
 
 @_correlation_decorator
@@ -247,18 +260,11 @@ def goodman_kruskal_gamma(x, y):
         .. [#goodman_kruskal_gamma1] Goodman and Kruskal's gamma, Wikipedia.
                Available at: https://en.wikipedia.org/wiki/Goodman_and_Kruskal%27s_gamma
     """
-    num = 0
-    den = 0
-    for i, j in permutations(range(len(x)), 2):
-        x_dir = x[i] - x[j]
-        y_dir = y[i] - y[j]
-        sign = np.sign(x_dir * y_dir)
-        num += sign
-        if sign:
-            den += 1
-    if den == 0:
+    score, comparable = _pair_counts(x, y)
+    if comparable == 0:
         warn("Goodman's and Kruskal's Gamma is undefined when there are no comparable pairs (denominator is zero).", UserWarning)
-    return num / float(den)
+        return np.nan
+    return score / comparable
 
 
 @_correlation_decorator
